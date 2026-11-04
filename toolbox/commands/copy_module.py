@@ -26,6 +26,7 @@ def copy_module(module: str,
     if url_target is None:
         url_target = url_source
 
+    print("hello world")
     # Source workspace
     source_workspace = config_workspace(
         mode="source",
