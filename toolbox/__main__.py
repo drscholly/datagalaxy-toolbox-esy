@@ -12,6 +12,7 @@ from toolbox.commands.copy_links import copy_links, copy_links_parse
 from toolbox.commands.export_module import export_module, export_glossary_parse, export_dictionary_parse, export_dataprocessings_parse, export_usages_parse
 from toolbox.commands.export_links import export_links, export_links_parse
 from toolbox.commands.map_glossary_dictionary import map_glossary_dictionary, map_glossary_dictionary_parse
+from toolbox.commands.create_lineage import create_lineage, create_lineage_parse
 from toolbox.commands.delete_module import delete_module, delete_glossary_parse, delete_dictionary_parse, delete_dataprocessings_parse, delete_usages_parse
 
 
@@ -53,6 +54,8 @@ def run(args):
     delete_usages_parse(subparsers)
     # Mapping
     map_glossary_dictionary_parse(subparsers)
+    # Lineage
+    create_lineage_parse(subparsers)
 
     # parse some argument lists
     result = parser.parse_args(args)
@@ -339,6 +342,20 @@ def run(args):
             http_client
         )
         logging.info("<<< map_glossary_dictionary")
+        return exit_code
+
+    # Lineage
+    if result.subparsers_name == 'create-lineage':
+        logging.info(">>> create_lineage")
+        exit_code = create_lineage(
+            result.url,
+            result.token,
+            result.workspace,
+            result.version,
+            result.file_path,
+            http_client
+        )
+        logging.info("<<< create_lineage")
         return exit_code
 
     parser.print_help(sys.stderr)
